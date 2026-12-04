@@ -1,0 +1,250 @@
+####################################################
+###                                              ###
+###                   GEOMETRY                   ###
+###                                              ###
+####################################################
+
+[geometry]
+Name                    = 'Hexa_0.06'
+L                       = 10                                        # Length of the Beam
+A                       = 1                                         # Section of the beam
+Volume_element          = 4000000                                       # Volume element correspond to the 1D elem in 1D
+Name_sequence           = [0.06, 0.05, 0.04, 0.03, 0.02, 0.015]
+# Name_sequence           = [0.08, 0.08, 0.08, 0.025, 0.02]
+
+####################################################
+###                                              ###
+###              BOUNDARY CONDITIONS             ###
+###                                              ###
+####################################################
+
+[Borders]
+Borders                 = [151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168]                     # List of the structure's boundaries
+
+# # # # # # # # # # # # # # # # # # # # # # # # 
+
+# Dirichlet BC: top + bottom, fixed in only one direction
+
+
+
+# bottom
+[[DirichletDictionryList]]
+Entity                  = 162                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 1                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+# bottom
+[[DirichletDictionryList]]
+Entity                  = 162                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 0                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+# left
+[[DirichletDictionryList]]
+Entity                  = 153                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 0                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+# left
+[[DirichletDictionryList]]
+Entity                  = 153                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 1                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+
+# right
+[[DirichletDictionryList]]
+Entity                  = 159                                       # Physical tag of the boundary
+Value                   = 0                                        # numerical value
+Normal                  = 0                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+# right
+[[DirichletDictionryList]]
+Entity                  = 159                                       # Physical tag of the boundary
+Value                   = 0                                        # numerical value
+Normal                  = 1                                        # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+
+#top
+[[DirichletDictionryList]]
+Entity                  = 156                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 1                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+#top
+[[DirichletDictionryList]]
+Entity                  = 156                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 0                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+ # # # # # # # # # # # 
+
+####################################################
+###                                              ###
+###                   MATERIAL                   ###
+###                                              ###
+####################################################
+
+[material]
+E                       = 1                                         # Young's modulus (175 if 1D 5*1e-3 if 2D, 1 if 2D parametric (mult coeff for parameters))
+nu                      = 0.3                                       # Poisson's ration
+
+
+
+####################################################
+###                                              ###
+###                 INTERPOLATION                ###
+###                                              ###
+####################################################
+
+[interpolation]
+dimension               = 2                                         # Dimension of the study (1D or 2D)
+order                   = 1                                         # Order of the shape functions
+np                      = 10                                        # Number of Nodes in the Mesh in 1D
+MaxElemSize2D           = 2.0                                       # Maximum element size in the 2D mesh
+
+####################################################
+###                                              ###
+###                    SOLVER                    ###
+###                                              ###
+####################################################
+
+[solver]
+FrozenMesh              = true                                      # Nodal coordinates frozen
+UnfreezeFinal           = false                                     # if "rozenMesh = false" and "unfreeze_final = true", the mesh is freed at in the last level only
+FrozenParaMesh          = true                                      # Nodal coordinates frozen
+TrainingStrategy        = 'Integral'                                # 'Integral' or 'Mixed'
+IntegralMethod          = 'Trapezoidal'                                 # Type of integration (Gaussian_quad, Trapezoidal)
+ParametricStudy         = false                                      # Boolean to switch between plain HiDeNN and NeuROM
+BiPara                  = true                                       # Enable bi-stifness beam in 1D
+Problem                 = 'Hexa'                                  # Problem implemented: "MonoStiffness", "BiStiffness", "AngleStiffness"
+N_ExtraCoordinates      = 4                                         # Number of extra parameters in the tensor decomposition 
+n_modes_max             = 15                                       # Maximum number of modes in the Tensor Decomposition
+n_modes_ini             = 1                                       # Initial number of modes in the Tensor Decomposition
+MultiScale              = true                                     # Requires multi-scale (not implemented for NeuROM - need to use LoadPreviousModel manually)
+regul_term              = false
+volume_forces           = false
+
+####################################################
+###                                              ###
+###                   HARDWARE                   ###
+###                                              ###
+####################################################
+
+[hardware]
+BoolGPU                 = false                                     # Boolean enabling GPU computations (autograd function is not working currently on mac M2)
+BoolCompile             = false                                     # Enable compilation of the model
+FloatPrecision          = "single"                                  # Enable to switch between simple (float32) or double (float64)
+device                  = 'mps'                                     # Device for training (mps, cuda, cpu) 
+
+
+####################################################
+###                                              ###
+###                   TRAINING                   ###
+###                                              ###
+####################################################
+
+[training]
+TrainingRequired        = true                                      # Boolean leading to Loading pre trained model or retraining from scratch
+n_epochs                = 5000                                      # Maximum number of iterations for the training stage
+learning_rate           = 0.001                                     # optimizer learning rate
+r_adapt                 = false                                     # Enables r-adaptivity
+LoadPreviousModel       = false                                     # Boolean to enable reusing a previously trained model
+RemoveLastMode          = false                                      # Boolean enabling to remove the last mode that is by construction useless (to avoid increasing the ROB with multi level training)
+BoolFilterTrainingData  = true                                      # Slightly move training samples if they are on the mesh nodes exactly
+loss_decrease_c         = 1e-6                                      # Stagnation criterion for the loss decay rate (mode addition criterion)
+multi_mode_training     = true                                         # Enables training all the space modes (as opposed to only the lastly added mode)
+multiscl_max_refinment  = 6                                         # Multiscale maximum number of refinement
+h_adapt_MaxGeneration   = 1                                        # Maximum of times a given element can be splitted during h adaptivity
+h_adapt_J_thrshld       = 0.5                                       # relative jacobian delta ratio above which an element is refined
+d_eps_max_threshold     = 1e-7                                      # Threshold criterion on the relative delat of max strain to stop global mesh refinement
+multiscl_refinment_cf   = 6                                         # Multiscale homogeneous refinement coefficient
+optimizer               = 'lbfgs'                                   # 'adam', 'lbfgs'
+random_sampling         = true
+Switch_sequence         = [10,10,10,5,5,5]
+Loss_sequence           = [500,500,500,300,300,300]
+#Annealing              = 'cos'
+
+####################################################
+###                                              ###
+###                     POST                     ###
+###                                              ###
+####################################################
+
+[postprocess]
+ModularEpochsPrint      = 1                                         # indices for all of which the epoch is displayed during training and saved for vtk history
+BoolPlot                = false                                     # Boolean for plots used for gif
+BoolPlotPost            = false                                     # Boolean for plots used for Post
+BoolCompareNorms        = true                                      # Boolean for comparing energy norm to L2 norm
+SaveModel               = false                                     # Boolean leading to Loading pre trained model or retraining from scratch
+Visualisatoin_only      = false
+exportVTK               = false                                      # Enables VTK export (final)
+exportVTK_history       = false                                      # Enables VTK export (history)
+Name_export             = "Hexa"                             # Name for the VTK results files
+Plot_loss_mode          = false
+Plot_loss_decay_mode    = false 
+Plot_error_mode         = false
+Plot_ROM_FOM            = false
+Interactive_pltot       = true
+PyVista_Type            = "DualSliders"                                   # Type of interactive plot (Frame: single frame, Static: several snapshots, Interactive: Sliders, DualSliders)
+Default_E               = 5e-3 
+Default_theta           = 0                                         # Default value of the gravity angle in plots
+scalar_field_name       = 'Uy'                                      # Plotted field
+scaling_factor          = 20                                        # Wrap by vector scaling factor
+Interactive_parameter   = 'theta'                                   # Interactive parameter
+Plot_mesh               = true                                     # Show mesh on interactive plots
+
+####################################################
+###                                              ###
+###                  PARAMETERS                  ###
+###                                              ###
+####################################################
+
+
+[parameters]
+#%% 2D
+
+# Wall thickness
+para_1_min                  = 0.04                                   # Minimum value for the 1st parameter
+para_1_max                  = 0.15                                   # Maximum value for the 1st parameter
+N_para_1                    = 10                                    # Discretisation of the 1D parametric space, we use 5*N_para_1 !!!
+N_samples_integration_1     = 3                                  # Number of integration points in parametric space
+
+# Macro strain xx
+para_2_min                  = 0                                # Minimum value for the 2nd parameter
+para_2_max                  = 0.6                                    # Maximum value for the 2nd parameter 
+N_para_2                    = 10                                  # Discretisation of the 1D parametric space
+N_samples_integration_2     = 5                                    # Number of integration points in parametric space
+
+# Macro strain xy
+para_3_min                  = -0.25                                     # Minimum value for the 3nd parameter
+para_3_max                  = 0.25                                    # Maximum value for the 3nd parameter 
+N_para_3                    = 10                                    # Discretisation of the 1D parametric space
+N_samples_integration_3     = 5                                    # Number of integration points in parametric space
+
+# Macro strain yy
+para_4_min                  = 0                                     # Minimum value for the 2nd parameter
+para_4_max                  = 0.6                                   # Maximum value for the 2nd parameter 
+N_para_4                    = 10                                   # Discretisation of the 1D parametric space
+N_samples_integration_4     = 5                                  # Number of integration points in parametric space
+
+h_current                   = 0.1
+x_0_x                       = 0.2886751
+x_0_y                       = 0.25                              #-0.2300
+

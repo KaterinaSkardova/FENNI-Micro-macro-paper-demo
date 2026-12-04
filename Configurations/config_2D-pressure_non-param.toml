@@ -1,0 +1,166 @@
+####################################################
+###                                              ###
+###                   GEOMETRY                   ###
+###                                              ###
+####################################################
+
+[geometry]
+Name                    = 'lung_order_1_25'
+L                       = 10                                        # Length of the Beam
+A                       = 1                                         # Section of the beam
+Volume_element          = 100                                       # Volume element correspond to the 1D elem in 1D
+
+####################################################
+###                                              ###
+###              BOUNDARY CONDITIONS             ###
+###                                              ###
+####################################################
+# Dirichlet
+
+[Borders]
+Borders                 = [200,210]                     # List of the structure's boundaries
+
+
+
+[[DirichletDictionryList]]
+Entity                  = 210                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 0                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+[[DirichletDictionryList]]
+Entity                  = 210                                       # Physical tag of the boundary
+Value                   = 0                                         # numerical value
+Normal                  = 1                                         # prescribed component (0=x,1=y,2=z)
+Relation                = false
+Constitutive            = false
+
+
+# # # # # # # # # # # # # # # # # # # # 
+# Traction
+
+[[DirichletDictionryList]]
+Entity                  = 200                                      # Physical tag of the boundary
+Value                   = [0.06]                                   # scalar ... t=scalar.n, vector = t = vector
+Normal                  = 0                                         
+Relation                = true                                      # Neumann BC
+Constitutive            = false
+
+
+####################################################
+###                                              ###
+###                   MATERIAL                   ###
+###                                              ###
+####################################################
+
+[material]
+E                       = 1.0                                         # Young's modulus (175 if 1D 5*1e-3 if 2D, 1 if 2D parametric (mult coeff for parameters))
+nu                      = 0.3                                       # Poisson's ration
+
+####################################################
+###                                              ###
+###                 INTERPOLATION                ###
+###                                              ###
+####################################################
+
+[interpolation]
+dimension               = 2                                         # Dimension of the study (1D or 2D)
+order                   = 1                                         # Order of the shape functions
+np                      = 10                                        # Number of Nodes in the Mesh in 1D
+MaxElemSize2D           = 2.0                                   # Maximum element size in the 2D mesh
+
+####################################################
+###                                              ###
+###                    SOLVER                    ###
+###                                              ###
+####################################################
+
+[solver]
+FrozenMesh              = false                                      # Nodal coordinates frozen
+UnfreezeFinal           = false                                     # if "rozenMesh = false" and "unfreeze_final = true", the mesh is freed at in the last level only
+FrozenParaMesh          = true                                      # Nodal coordinates frozen
+TrainingStrategy        = 'Integral'                                # 'Integral' or 'Mixed'
+IntegralMethod          = 'Trapezoidal'                                 # Type of integration (Gaussian_quad, Trapezoidal)
+ParametricStudy         = false                                      # Boolean to switch between plain HiDeNN and NeuROM
+BiPara                  = true                                       # Enable bi-stifness beam in 1D
+Problem                 = 'Linear'                                  # Problem implemented: "MonoStiffness", "BiStiffness", "AngleStiffness"
+MultiScale              = true                                     # Requires multi-scale (not implemented for NeuROM - need to use LoadPreviousModel manually)
+regul_term              = false
+volume_forces           = false
+multi_scale             = true
+
+
+####################################################
+###                                              ###
+###                   HARDWARE                   ###
+###                                              ###
+####################################################
+
+[hardware]
+BoolGPU                 = false                                     # Boolean enabling GPU computations (autograd function is not working currently on mac M2)
+BoolCompile             = false                                     # Enable compilation of the model
+FloatPrecision          = "single"                                  # Enable to switch between simple (float32) or double (float64)
+device                  = 'mps'                                     # Device for training (mps, cuda, cpu) 
+
+
+####################################################
+###                                              ###
+###                   TRAINING                   ###
+###                                              ###
+####################################################
+
+[training]
+TrainingRequired        = true                                      # Boolean leading to Loading pre trained model or retraining from scratch
+n_epochs                = 100                                    # Maximum number of iterations for the training stage
+r_adapt                 = true                                     # Enables r-adaptivity
+LoadPreviousModel       = false                                     # Boolean to enable reusing a previously trained model
+BoolFilterTrainingData  = true                                      # Slightly move training samples if they are on the mesh nodes exactly
+multiscl_max_refinment  = 1                                         # Multiscale maximum number of refinement
+h_adapt_MaxGeneration   = 1                                        # Maximum of times a given element can be splitted during h adaptivity
+h_adapt_J_thrshld       = 0.5                                       # relative jacobian delta ratio above which an element is refined
+d_eps_max_threshold     = 1e-7                                      # Threshold criterion on the relative delat of max strain to stop global mesh refinement
+multiscl_refinment_cf   = 2                                         # Multiscale homogeneous refinement coefficient
+optimizer               = 'lbfgs'                                   # 'adam', 'lbfgs'
+n_pressure_batch        = 3                                         # pressures per epoch (main cost driver)
+learning_rate    = 1e-3
+n_epochs_adam    = 5      # max Adam epochs
+adam_switch_c    = 1e-4      # switch to L-BFGS when the relative loss decrease falls below this
+n_epochs_lbfgs   = 50       # max L-BFGS steps (each with up to 20 inner iterations)
+loss_decrease_c  = 1e-8      # final convergence criterion
+pressure_sign      = 1
+
+####################################################
+###                                              ###
+###                     POST                     ###
+###                                              ###
+####################################################
+
+[postprocess]
+ModularEpochsPrint      = 1                                         # indices for all of which the epoch is displayed during training and saved for vtk history
+BoolPlot                = false                                     # Boolean for plots used for gif
+BoolPlotPost            = false                                     # Boolean for plots used for Post
+BoolCompareNorms        = true                                      # Boolean for comparing energy norm to L2 norm
+SaveModel               = false                                     # Boolean leading to Loading pre trained model or retraining from scratch
+Visualisatoin_only      = false
+exportVTK               = false                                      # Enables VTK export (final)
+exportVTK_history       = false                                      # Enables VTK export (history)
+Name_export             = "Lung-pressure"                             # Name for the VTK results files
+Plot_loss_mode          = false
+Plot_loss_decay_mode    = false 
+Plot_error_mode         = false
+Plot_ROM_FOM            = false
+Interactive_pltot       = true
+PyVista_Type            = "DualSliders"                                   # Type of interactive plot (Frame: single frame, Static: several snapshots, Interactive: Sliders, DualSliders)
+Default_E               = 5e-3 
+Default_theta           = 0                                         # Default value of the gravity angle in plots
+scalar_field_name       = 'Uy'                                      # Plotted field
+scaling_factor          = 20                                        # Wrap by vector scaling factor
+Interactive_parameter   = 'theta'                                   # Interactive parameter
+Plot_mesh               = true                                     # Show mesh on interactive plots
+
+####################################################
+###                                              ###
+###                  PARAMETERS                  ###
+###                                              ###
+####################################################

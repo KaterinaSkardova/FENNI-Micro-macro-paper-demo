@@ -1,0 +1,17 @@
+ToSort/
+.vscode/*
+*.vtk
+*.xml
+*.npy
+.logs/
+__pycache__/
+Drafts/
+.DS_Store
+.ipynb_checkpoints/
+Results/
+*.msh
+draft.py
+logs/
+Geometries/L_shape.geo
+Square_small.geo
+NeuROM_Py.egg-info

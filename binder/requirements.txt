@@ -1,0 +1,17 @@
+# CPU-only PyTorch (Binder has no GPU; avoids downloading the large CUDA build)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# NeuROM, exact version used in the paper (Zenodo DOI 10.5281/zenodo.24935012)
+NeuROM-Py @ git+https://github.com/KaterinaSkardova/NeuROM.git@v4.1.0
+
+# Versions used to produce the results in the paper
+torch==2.15.0
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.2
+meshio==5.3.5
+gmsh==4.15.2
+vtk==9.7.2
+pyvista==0.49.3
+ipython
+matplotlib-inline

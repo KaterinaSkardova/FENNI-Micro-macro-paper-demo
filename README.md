@@ -13,7 +13,7 @@ The notebooks use [NeuROM v4.1.0](https://github.com/KaterinaSkardova/NeuROM/tre
 
 Click the **Binder** badge above to open the notebooks in your browser, with nothing to install. The first launch can take several minutes while the environment is built.
 
-Binder runs on a CPU with limited memory, so the evaluation and plotting notebooks run there comfortably, while the training notebooks can be slow. Trained models are included in `Trained_models/`, so all figures can be reproduced without retraining.
+Binder runs on a CPU with limited memory, so the training notebooks can be slow. Trained models are included in `Trained_models/`, so all figures can be reproduced alsowithout retraining.
 
 ## Notebooks
 
@@ -21,10 +21,10 @@ Binder runs on a CPU with limited memory, so the evaluation and plotting noteboo
 |---|---|---|
 | Fig. 3–4, Tables 1 and 3 | `Notebook_Fig-3-4_Train_micro_model.ipynb` | `Notebook_Fig-3-4_Heatmap-multiple-runs.ipynb` |
 | Fig. 5 | `Notebook_Fig-5_Train_micro_model.ipynb` | `Notebook_Fig-5_Heatmap-Lin-NH.ipynb` |
-| Fig. 7 | | `Notebook_Fig-7_Stress-Strain-curve.ipynb` |
+| Fig. 7 | `Notebook_Fig-5_Train_micro_model.ipynb` | `Notebook_Fig-7_Stress-Strain-curve.ipynb` |
 | Fig. 9 | `Notebook_Fig-9_Train_micro_model.ipynb` | `Notebook_Fig-9_Heatmap-NH.ipynb` |
-| Fig. 10 | `Notebook_Fig-10_Lung-training-param.ipynb`, `Notebook_Fig-10_Lung-training-non-param.ipynb` | |
-| Table 5 | | `Notebook_Table-5_Lung-evaluation.ipynb` |
+| Fig. 10 | `Notebook_Fig-10_Lung-training-param.ipynb`, `Notebook_Fig-10_Lung-training-non-param.ipynb`| |
+| Table 5 | `Notebook_Fig-10_Lung-training-param.ipynb`, `Notebook_Fig-10_Lung-training-non-param.ipynb` | `Notebook_Table-5_Lung-evaluation.ipynb` |
 
 ## Repository contents
 

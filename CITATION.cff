@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "FENNI: Parametric micro-poro-mechanical surrogates for multiscale lung modelling"
-version: v1.0-paper
+version: v1.0.1-paper
 license: GPL-3.0
 authors:
   - family-names: Skardova

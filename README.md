@@ -1,6 +1,6 @@
 # FENNI: Parametric micro-poro-mechanical surrogates for multiscale lung modelling
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/KaterinaSkardova/FENNI-Micro-macro-paper-demo/v1.0-paper)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/KaterinaSkardova/FENNI-Micro-macro-paper-demo/v1.0.1-paper)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24936791.svg)](https://doi.org/10.5281/zenodo.24936791)
 
 Jupyter notebooks reproducing the figures and tables of the paper
